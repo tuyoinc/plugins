@@ -1,0 +1,52 @@
+# Tuyo Plugins
+
+Tuyo's plugins for AI assistants. Each plugin connects to Tuyo's hosted,
+read-only MCP server at `https://mcp.tuyo.com/mcp`. Connecting requires a Tuyo
+account and an OAuth sign-in.
+
+## Plugins
+
+| Plugin                   | Description                                                                           |
+| ------------------------ | ------------------------------------------------------------------------------------- |
+| [`tuyo`](./plugins/tuyo) | Check your cash and earned interest, card spending, payments and investments in Tuyo. |
+
+## Usage
+
+```sh
+# Claude Code
+claude plugin marketplace add tuyoinc/plugins
+claude plugin install tuyo@tuyo
+
+# Codex
+codex plugin marketplace add tuyoinc/plugins
+codex plugin add tuyo@tuyo
+```
+
+Cursor can import the repository directly. Tuyo is also available in the
+ChatGPT and Claude directories.
+
+## Development
+
+```sh
+pnpm install
+pnpm build            # Regenerate every manifest from manifest.config.ts
+pnpm check            # Types, formatting, manifest drift and repository tests
+pnpm package:openai   # Validate and build the OpenAI directory ZIP
+pnpm test:mcp         # Smoke-test the production MCP endpoint's sign-in discovery
+```
+
+Edit [`manifest.config.ts`](./manifest.config.ts), not the generated JSON
+manifests. The OpenAI directory package (`build/openai/tuyo-<version>.zip`)
+contains only `plugin.json`, `mcp.json` and the icon; the other hosts' manifests
+are left out.
+
+## Security
+
+Report vulnerabilities privately to support@tuyo.com rather than opening a
+public issue.
+Never commit credentials, OAuth client secrets, reviewer account details or
+linking codes to this repository.
+
+## License
+
+[MIT](./LICENSE)

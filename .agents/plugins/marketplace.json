@@ -1,0 +1,12 @@
+{
+  "name": "tuyo",
+  "interface": { "displayName": "Tuyo" },
+  "plugins": [
+    {
+      "name": "tuyo",
+      "source": { "source": "local", "path": "./plugins/tuyo" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Finance"
+    }
+  ]
+}

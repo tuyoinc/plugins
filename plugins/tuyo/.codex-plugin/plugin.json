@@ -1,0 +1,33 @@
+{
+  "name": "tuyo",
+  "version": "1.0.1",
+  "description": "Your money companion. Check your cash and earned interest, understand your card spending, follow payments, and explore your investments in Tuyo.",
+  "homepage": "https://tuyo.com",
+  "repository": "https://github.com/tuyoinc/plugins",
+  "license": "MIT",
+  "keywords": ["tuyo", "money", "cash", "interest", "spending", "investments"],
+  "author": {
+    "name": "Tuyo Inc.",
+    "email": "support@tuyo.com",
+    "url": "https://tuyo.com"
+  },
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Tuyo",
+    "shortDescription": "Check balances and spending",
+    "longDescription": "Meet Tuyo, your money companion.\n\nBring your cash, card spending, payments and investments into the conversation. Connect your Tuyo account and ask about your money.\n\nSee how your cash is growing. Check your balance and the interest you've earned.\n\nUnderstand your card spending. Find out where your money went, look back at purchases and get a summary of the month.\n\nKeep up with your payments. Check a transfer's status, find your bank deposit details or look up the supported crypto networks for receiving money.\n\nExplore your investments. See what you own and learn about the crypto assets and investment strategies available through Tuyo. Pull up an account statement when you want the full picture.\n\nRequires a Tuyo account. This connection is read-only. Use the Tuyo app to send, spend or make changes to your account.",
+    "developerName": "Tuyo Inc.",
+    "category": "Finance",
+    "capabilities": ["Read"],
+    "websiteURL": "https://tuyo.com",
+    "privacyPolicyURL": "https://about.tuyo.com/Privacy-Policy-ab80528d2dfa4860854dee593fbad459",
+    "termsOfServiceURL": "https://about.tuyo.com/Terms-of-Service-1f5bde14709281b2a8fff4a20910b4ed",
+    "defaultPrompt": [
+      "How much interest has my cash earned?",
+      "Where did I spend the most last month?",
+      "How much do I have in cash and investments?"
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

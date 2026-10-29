@@ -1,0 +1,7 @@
+packages: []
+
+allowBuilds:
+  esbuild: true
+
+overrides:
+  'vite@^8': '^8.2.4'

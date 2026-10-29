@@ -1,0 +1,14 @@
+{
+  "name": "tuyo",
+  "metadata": { "description": "Tuyo Claude Code plugin marketplace." },
+  "owner": { "name": "Tuyo Inc.", "email": "support@tuyo.com" },
+  "plugins": [
+    {
+      "name": "tuyo",
+      "description": "Your money companion. Check your cash and earned interest, understand your card spending, follow payments, and explore your investments in Tuyo.",
+      "source": "./plugins/tuyo",
+      "category": "finance",
+      "homepage": "https://tuyo.com"
+    }
+  ]
+}

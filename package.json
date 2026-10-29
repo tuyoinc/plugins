@@ -1,0 +1,29 @@
+{
+  "name": "@tuyo/plugins",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Tuyo's agent plugins and their marketplace manifests",
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "packageManager": "pnpm@11.24.0",
+  "scripts": {
+    "build": "tsx scripts/build-manifests.ts",
+    "check:manifests": "tsx scripts/build-manifests.ts --check",
+    "package:openai": "tsx scripts/package-openai.ts",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:mcp": "vitest run --config vitest.mcp.config.ts",
+    "check": "pnpm typecheck && pnpm format:check && pnpm check:manifests && pnpm test"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.3",
+    "prettier": "3.8.2",
+    "tsx": "4.23.12",
+    "typescript": "6.0.3",
+    "vitest": "4.1.11"
+  }
+}

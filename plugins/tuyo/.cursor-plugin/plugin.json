@@ -1,0 +1,13 @@
+{
+  "name": "tuyo",
+  "displayName": "Tuyo",
+  "version": "1.0.1",
+  "description": "Your money companion. Check your cash and earned interest, understand your card spending, follow payments, and explore your investments in Tuyo.",
+  "author": { "name": "Tuyo Inc." },
+  "homepage": "https://tuyo.com",
+  "repository": "https://github.com/tuyoinc/plugins",
+  "license": "MIT",
+  "logo": "./assets/icon.png",
+  "keywords": ["tuyo", "money", "cash", "interest", "spending", "investments"],
+  "mcpServers": "./.mcp.json"
+}

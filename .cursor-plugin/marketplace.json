@@ -1,0 +1,14 @@
+{
+  "name": "tuyo",
+  "owner": { "name": "Tuyo Inc." },
+  "metadata": { "description": "Tuyo plugins for AI assistants." },
+  "plugins": [
+    {
+      "name": "tuyo",
+      "source": "plugins/tuyo",
+      "description": "Your money companion. Check your cash and earned interest, understand your card spending, follow payments, and explore your investments in Tuyo.",
+      "category": "Finance",
+      "tags": ["tuyo", "money", "cash", "interest", "spending", "investments"]
+    }
+  ]
+}

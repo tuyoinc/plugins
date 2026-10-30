@@ -1,14 +1,17 @@
 # Tuyo Plugins
 
-Tuyo's plugins for AI assistants. Each plugin connects to Tuyo's hosted,
-read-only MCP server at `https://mcp.tuyo.com/mcp`. Connecting requires a Tuyo
-account and an OAuth sign-in.
+Tuyo's plugins for AI assistants. Each plugin connects to Tuyo's hosted MCP
+server at `https://mcp.tuyo.com/mcp`. Connecting requires a Tuyo account and an
+OAuth sign-in. Assistants can read the account and create proposals for sends,
+conversions and purchases. They never initiate or execute a transfer or trade:
+nothing is sent, converted or charged until the user approves the proposal in
+the Tuyo app.
 
 ## Plugins
 
-| Plugin                   | Description                                                                           |
-| ------------------------ | ------------------------------------------------------------------------------------- |
-| [`tuyo`](./plugins/tuyo) | Check your cash and earned interest, card spending, payments and investments in Tuyo. |
+| Plugin                   | Description                                                                          |
+| ------------------------ | ------------------------------------------------------------------------------------ |
+| [`tuyo`](./plugins/tuyo) | Check your cash, spending and investments, and prepare payments you approve in Tuyo. |
 
 ## Usage
 

@@ -28,6 +28,14 @@ codex plugin add tuyo@tuyo
 Cursor can import the repository directly. Tuyo is also available in the
 ChatGPT and Claude directories.
 
+## Directory listings
+
+Public listing copy for every directory lives here. The OpenAI listing and its
+review test cases are generated from [`manifest.config.ts`](./manifest.config.ts);
+the Claude directory listing is maintained in
+[`listings/claude.md`](./listings/claude.md) and applied through its portal.
+Release steps and reviewer access instructions stay private.
+
 ## Development
 
 ```sh

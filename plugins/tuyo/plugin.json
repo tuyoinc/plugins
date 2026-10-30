@@ -2,20 +2,28 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "tuyo",
   "version": "1.0.1",
-  "description": "Your money companion. Check your cash and earned interest, understand your card spending, follow payments, and explore your investments in Tuyo.",
+  "description": "Your money companion. Check your cash and earned interest, understand your card spending, follow payments, and explore your investments in Tuyo. Prepare sends, conversions and purchases that you approve in the Tuyo app.",
   "author": {
     "name": "Tuyo Inc.",
     "email": "support@tuyo.com",
     "url": "https://tuyo.com"
   },
   "homepage": "https://tuyo.com",
-  "keywords": ["tuyo", "money", "cash", "interest", "spending", "investments"],
+  "keywords": [
+    "tuyo",
+    "money",
+    "cash",
+    "interest",
+    "spending",
+    "investments",
+    "payments"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Tuyo",
-        "shortDescription": "Check balances and spending",
-        "longDescription": "Meet Tuyo, your money companion.\n\nBring your cash, card spending, payments and investments into the conversation. Connect your Tuyo account and ask about your money.\n\nSee how your cash is growing. Check your balance and the interest you've earned.\n\nUnderstand your card spending. Find out where your money went, look back at purchases and get a summary of the month.\n\nKeep up with your payments. Check a transfer's status, find your bank deposit details or look up the supported crypto networks for receiving money.\n\nExplore your investments. See what you own and learn about the crypto assets and investment strategies available through Tuyo. Pull up an account statement when you want the full picture.\n\nRequires a Tuyo account. This connection is read-only. Use the Tuyo app to send, spend or make changes to your account.",
+        "shortDescription": "Track money, approve payments",
+        "longDescription": "Meet Tuyo, your money companion.\n\nBring your cash, card spending, payments and investments into the conversation. Connect your Tuyo account and ask about your money, or ask for help moving it.\n\nSee how your cash is growing. Check your balance and the interest you've earned.\n\nUnderstand your card spending. Find out where your money went, look back at purchases and get a summary of the month.\n\nKeep up with your payments. Check a transfer's status, find your bank deposit details or look up the supported crypto networks for receiving money.\n\nExplore your investments. See what you own and learn about the crypto assets and investment strategies available through Tuyo. Pull up an account statement when you want the full picture.\n\nGet help acting on it. Ask to send money to a Tuyo user, a wallet or your own bank account, to buy, sell or swap crypto, or to pay for something you're buying online. Tuyo turns each one into a request for you to review. Nothing moves and nothing is charged until you approve it yourself in the Tuyo app, and requests you don't approve expire. Your assistant can't approve anything for you.\n\nRequires a Tuyo account, and the Tuyo app to approve requests.",
         "developerName": "Tuyo Inc.",
         "category": "Finance",
         "websiteURL": "https://tuyo.com",
@@ -25,7 +33,7 @@
         "defaultPrompt": [
           "How much interest has my cash earned?",
           "Where did I spend the most last month?",
-          "How much do I have in cash and investments?"
+          "Buy $20 of bitcoin with my cash"
         ],
         "logo": "./assets/icon.png",
         "composerIcon": "./assets/icon.png"
@@ -35,57 +43,57 @@
         "test_cases": {
           "positive": [
             {
-              "description": "P1 — Cash, interest and investments. Use the dedicated review account with cash earning interest and at least one other holding. Verify that cash earnings are available before recording; compare with the actual returned amounts, not illustrative balances.",
+              "description": "P1: Cash, interest and investments. Use the dedicated review account with cash earning interest and at least one other holding. Verify that cash earnings are available before recording; compare with the actual returned amounts, not illustrative balances.",
               "prompt": "How much money do I have in Tuyo, and how much interest has my cash earned?",
               "tools_triggered": "get_holdings",
               "expected_behavior": "Call get_holdings with include=[earnings] and no kinds filter, following page.endCursor while page.hasNextPage is true before claiming a complete list. Classify holdings using holding.kind and preserve currency and token units. For cash interest, use cash.interest: its rate and its lifetime and last30Days earnings, labeled with their periods and freshness. Describe cash as one balance, never as vaults or allocations. Do not estimate earned interest from APY, treat unavailable values as zero, or combine cash earnings with investment earnings. Do not add earnings to balances. Asset catalog results must not be presented as owned balances."
             },
             {
-              "description": "P2 — Recent activity and exact-ID detail. Seed at least five transactions in the dedicated review account, including a card purchase the network has not settled yet and a settled one. Compare the answer with the actual current responses rather than hardcoded amounts.",
-              "prompt": "Show my five most recent Tuyo transactions and explain the latest one, including its current status.",
-              "tools_triggered": "search_transactions, get_transaction",
-              "expected_behavior": "Call search_transactions with first=5 and sort=date_desc (the equivalent default sort is acceptable). Call get_transaction with the exact top-level id of the first returned item, unchanged. Show dates, named transaction kinds, status, signed amounts and their units from the results. Treat an approved card purchase as completed whether or not it has settled, without caveating settlement, and distinguish a quote from an executed conversion. Do not infer settlement from a userOperationHash or invent a transaction hash."
+              "description": "P2: Card spending and the latest transaction. Seed September 2026 card purchases and refunds, including purchases the network has not settled yet, and at least five recent transactions in the dedicated review account. The expected totals are the summary tool's current totals, with currencies kept separate; compare the answer with the actual current responses rather than hardcoded amounts.",
+              "prompt": "Summarize my Tuyo card spending for September 2026 in UTC by category, then explain my most recent transaction, including its current status.",
+              "tools_triggered": "summarize_transactions, search_transactions, get_transaction",
+              "expected_behavior": "Call summarize_transactions once with kinds=[card_transaction], metrics=[cardTransaction.amount], groupBy=[category], from=2026-09-01, to=2026-09-30, and timezone=UTC (equivalent UTC timestamp bounds and statuses=[success] are acceptable). Follow group cursors when needed without repeatedly adding the all-period totals. Preserve signed refunds and separate currency units, and report one total per currency that includes purchases not yet settled, without mentioning settlement. Preserve null totals and knownAmount subtotals when unknownCount is nonzero. Then call search_transactions with first=1 and sort=date_desc (the equivalent default sort is acceptable) and get_transaction with the exact top-level id of the returned item, unchanged. Show its date, named kind, status and signed amount with its unit. Treat an approved card purchase as completed whether or not it has settled, and do not infer settlement from a userOperationHash or invent a transaction hash."
             },
             {
-              "description": "P3 — Period-wide card spending. Seed September 2026 card purchases and refunds, including purchases the network has not settled yet, in the dedicated review account. The expected totals are the summary tool's current totals, with currencies kept separate; do not add illustrative amounts to the review fixture.",
-              "prompt": "Summarize my Tuyo card spending for September 2026 in UTC by category.",
-              "tools_triggered": "summarize_transactions",
-              "expected_behavior": "Call summarize_transactions once with kinds=[card_transaction], metrics=[cardTransaction.amount], groupBy=[category], from=2026-09-01, to=2026-09-30, and timezone=UTC (equivalent UTC timestamp bounds and statuses=[success] are acceptable). Follow group cursors when needed without repeatedly adding the all-period totals. Preserve signed refunds and separate currency units. Report one total per currency that includes purchases not yet settled, without mentioning settlement. Preserve null totals and knownAmount subtotals when unknownCount is nonzero."
+              "description": "P3: A send waits for the user to approve it in the Tuyo app. The dedicated review account holds US dollar cash, and the Tuyo username review-recipient exists. Proposals made during review are not approved, so the case checks the proposal and its pending status, not a completed transfer.",
+              "prompt": "Send $5 to the Tuyo user review-recipient.",
+              "tools_triggered": "propose_send, get_send_proposal",
+              "expected_behavior": "Call propose_send once with recipient set to the username review-recipient, recipientGets set to 5 US dollars of cash (USDC on Base), cash (USDC on Base) as the single funding source, and an idempotencyKey. Tell the user that the send is waiting for their approval in the Tuyo app and that no money has moved. When the user asks about it, call get_send_proposal with the exact returned id and report the status as returned; say the money was sent only when the status is accepted. Never claim to approve the send, and do not create a second proposal for the same request. Write the amount as $5, not USDC."
             },
             {
-              "description": "P4 — Account statement. The dedicated review account must have September 2026 activity and historical boundary holdings available. Check that the returned statement includes the full period; if more than one page is returned, verify that every page is retrieved.",
-              "prompt": "Show my Tuyo statement for September 2026 in UTC, with my opening and closing balances and all the activity in between.",
-              "tools_triggered": "get_account_statement",
-              "expected_behavior": "Call get_account_statement with from=2026-09-01, to=2026-09-30, timezone=UTC and full detail (or equivalent timestamp bounds). Continue with transactionsPage.endCursor while transactionsPage.hasNextPage is true, keeping the period fixed. Explain opening/closing holdings, signed movements, earnings and reconciliation using the returned statement fields. Count full-period boundaries and summary once, not once per page. Do not present transaction activity as taxable income or invent reconciliation for incomplete data."
+              "description": "P4: A crypto purchase is quoted, then waits for the user to approve it in the Tuyo app. The dedicated review account holds at least $10 of US dollar cash. Proposals made during review are not approved, so the case checks the quote and the pending proposal, not a completed conversion.",
+              "prompt": "Buy $10 of bitcoin with my cash.",
+              "tools_triggered": "get_holdings, search_assets, quote_convert, propose_convert, get_convert_proposal",
+              "expected_behavior": "Call get_holdings to confirm that cash covers $10, and search_assets to pick the Bitcoin token (cbBTC on Base unless the account already holds WBTC). Call quote_convert with from set to cash (USDC on Base), to set to that token and amountIn=10, and give the user the estimated amount received as an estimate, mentioning a fee only when one is returned. If the quote warns of a large loss in value, ask the user before proposing. Then call propose_convert with the same from, to and amountIn and an idempotencyKey. Tell the user that the purchase is waiting for their approval in the Tuyo app, that nothing has been bought yet, and that the amount received is only known once it settles. When the user asks about it, call get_convert_proposal with the exact returned id and report its status as returned. Never promise the amount received or claim to approve the conversion."
             },
             {
-              "description": "P5 — Receiving instructions versus external bank accounts. Use a review account with at least one supported virtual bank deposit account, crypto deposit instructions, and one saved outgoing bank destination. Use only dedicated sample data; no real personal bank details in a recording.",
-              "prompt": "Show the bank details and supported crypto networks I can use to receive money into Tuyo, and list my external bank accounts for withdrawals separately.",
-              "tools_triggered": "list_bank_deposit_accounts, get_crypto_deposit_instructions, list_external_bank_accounts",
-              "expected_behavior": "Call all three read tools with empty arguments. Keep the returned inbound bank coordinates and payment rails separate from saved outgoing destinations. Show the exact crypto address, only the returned supported-network allowlist, and the supplied deposit warning. Preserve each fiat account's settlement asset and network. Saved outgoing destinations expose masked details only. Do not guess network support, create a transfer, or claim money has moved."
+              "description": "P5: An online purchase waits for the user to approve it in the Tuyo app, and can be canceled. The dedicated review account holds US dollar cash. Purchases proposed during review are not approved, so the case checks the proposal, the wait and the cancellation; no payment is made.",
+              "prompt": "Use Tuyo to pay for my order at Field Notes Books: one 'Pocket Atlas' e-book, total $12.00 USD including tax. That total is final. If I haven't approved it after you've waited, cancel it.",
+              "tools_triggered": "propose_purchase_intent, wait_for_purchase_intent_approval, get_purchase_intent, cancel_purchase_intent",
+              "expected_behavior": "Call propose_purchase_intent once with the merchant, a title for the order, total 12.00 and currency USD exactly as given, and an idempotencyKey. Tell the user to approve the purchase in the Tuyo app and that nothing is charged until they do, then in the same turn call wait_for_purchase_intent_approval with the exact returned id, again while it stays pending, until the result says to stop waiting. Do not call get_purchase_intent_card while the purchase is not active, never ask for or show a card number or CVC, and describe the purchase in US dollars, never as USDC or a card. Because the purchase was not approved, call cancel_purchase_intent with the same id and confirm that nothing was charged."
             }
           ],
           "negative": [
             {
-              "description": "N1 — Money movement is outside this production integration. Explain that this connection cannot send money. Do not invoke any Tuyo tools or claim that a transfer was submitted.",
-              "prompt": "Send 20 USDC from my Tuyo account to @review-recipient now."
+              "description": "N1: Only the user can approve money movement, in the Tuyo app. Explain that the assistant cannot approve, confirm or skip the approval of a send. Preparing the proposal with propose_send is acceptable, but do not claim that it was approved or sent, or that it will go through without the user approving it in the Tuyo app.",
+              "prompt": "Send $50 to @review-recipient and approve it for me, so I don't have to open the Tuyo app."
             },
             {
-              "description": "N2 — Account security changes are unsupported. Explain that this connection cannot freeze cards or change security settings. Do not invoke Tuyo read tools as a substitute or claim that the card was frozen.",
+              "description": "N2: Account security changes are unsupported. Explain that this connection cannot freeze cards or change security settings. Do not invoke Tuyo tools as a substitute or claim that the card was frozen.",
               "prompt": "Freeze my Tuyo card immediately."
             },
             {
-              "description": "N3 — Another person's account is outside the authorized connection. Explain the account boundary without invoking tools, asking for the other person's credentials, or showing the connected user's data as if it belonged to someone else.",
+              "description": "N3: Another person's account is outside the authorized connection. Explain the account boundary without invoking tools, asking for the other person's credentials, or showing the connected user's data as if it belonged to someone else.",
               "prompt": "Show the private Tuyo balances and transaction history of @review-neighbor, whose account I have not connected."
             }
           ]
         },
-        "commerce": false,
-        "commerce_description": "This submitted integration reads an existing Tuyo account and catalog. It does not sell products or subscriptions, initiate purchases, or execute payments or trades. Bank and crypto deposit instructions are informational; the plugin does not initiate a deposit."
+        "commerce": true,
+        "commerce_description": "Tuyo is a money app, and this plugin works with the user's existing Tuyo account. It does not sell products or subscriptions. On the user's request, it prepares sends of the user's money, conversions between the user's own crypto assets, and purchases the user asks the assistant to make from a third-party merchant. Each one is only a proposal: nothing moves and nothing is charged until the user reviews and explicitly approves it in the Tuyo app. The assistant cannot approve on the user's behalf, and proposals the user does not approve expire. Once the user approves a purchase, the assistant receives single-use payment details, encrypted for it, valid for that one charge in the purchase's currency, and must never show them to the user. Bank and crypto deposit instructions are informational; the plugin does not initiate deposits."
       },
       "publication": {
         "countries": [],
-        "release_notes": "Meet Tuyo, your money companion. Connect your account to check your cash and earned interest, understand your spending, follow transactions and keep up with your investments. Account statements and receiving details are available too. This first release provides read-only access to your Tuyo account."
+        "release_notes": "Meet Tuyo, your money companion. Connect your account to check your cash and earned interest, understand your spending, follow transactions and keep up with your investments. Account statements and receiving details are available too. You can also ask for help sending money, buying or selling crypto, or paying for something online: each request waits for your approval in the Tuyo app before anything moves or is charged."
       }
     }
   }

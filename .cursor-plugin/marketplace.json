@@ -6,9 +6,17 @@
     {
       "name": "tuyo",
       "source": "plugins/tuyo",
-      "description": "Your money companion. Check your cash and earned interest, understand your card spending, follow payments, and explore your investments in Tuyo.",
+      "description": "Your money companion. Check your cash and earned interest, understand your card spending, follow payments, and explore your investments in Tuyo. Prepare sends, conversions and purchases that you approve in the Tuyo app.",
       "category": "Finance",
-      "tags": ["tuyo", "money", "cash", "interest", "spending", "investments"]
+      "tags": [
+        "tuyo",
+        "money",
+        "cash",
+        "interest",
+        "spending",
+        "investments",
+        "payments"
+      ]
     }
   ]
 }

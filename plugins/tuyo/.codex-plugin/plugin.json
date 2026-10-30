@@ -1,7 +1,7 @@
 {
   "name": "tuyo",
   "version": "1.0.1",
-  "description": "Your money companion. Check your cash and earned interest, understand your card spending, follow payments, and explore your investments in Tuyo. Prepare sends, conversions and purchases that you approve in the Tuyo app.",
+  "description": "Your money companion. Check your cash and earned interest, understand your card spending, follow payments, and explore your investments in Tuyo. Create proposals for sends, conversions and purchases that only you can approve in the Tuyo app.",
   "homepage": "https://tuyo.com",
   "repository": "https://github.com/tuyoinc/plugins",
   "license": "MIT",
@@ -23,7 +23,7 @@
   "interface": {
     "displayName": "Tuyo",
     "shortDescription": "Track money, approve payments",
-    "longDescription": "Meet Tuyo, your money companion.\n\nBring your cash, card spending, payments and investments into the conversation. Connect your Tuyo account and ask about your money, or ask for help moving it.\n\nSee how your cash is growing. Check your balance and the interest you've earned.\n\nUnderstand your card spending. Find out where your money went, look back at purchases and get a summary of the month.\n\nKeep up with your payments. Check a transfer's status, find your bank deposit details or look up the supported crypto networks for receiving money.\n\nExplore your investments. See what you own and learn about the crypto assets and investment strategies available through Tuyo. Pull up an account statement when you want the full picture.\n\nGet help acting on it. Ask to send money to a Tuyo user, a wallet or your own bank account, to buy, sell or swap crypto, or to pay for something you're buying online. Tuyo turns each one into a request for you to review. Nothing moves and nothing is charged until you approve it yourself in the Tuyo app, and requests you don't approve expire. Your assistant can't approve anything for you.\n\nRequires a Tuyo account, and the Tuyo app to approve requests.",
+    "longDescription": "Meet Tuyo, your money companion.\n\nBring your cash, card spending, payments and investments into the conversation. Connect your Tuyo account and ask about your money, or ask for help moving it.\n\nSee how your cash is growing. Check your balance and the interest you've earned.\n\nUnderstand your card spending. Find out where your money went, look back at purchases and get a summary of the month.\n\nKeep up with your payments. Check a transfer's status, find your bank deposit details or look up the supported crypto networks for receiving money.\n\nExplore your investments. See what you own and learn about the crypto assets and investment strategies available through Tuyo. Pull up an account statement when you want the full picture.\n\nGet help acting on it. Ask to send money to a Tuyo user, a wallet or your own bank account, to buy, sell or swap crypto, or to pay for something you're buying online. Your assistant never initiates or executes a transfer or trade: it only creates a proposal for you to review. Nothing is sent, converted or charged until you explicitly approve it yourself in the Tuyo app. Proposals you don't approve expire, and your assistant can't approve anything for you.\n\nRequires a Tuyo account, and the Tuyo app to approve proposals.",
     "developerName": "Tuyo Inc.",
     "category": "Finance",
     "capabilities": ["Read", "Write"],

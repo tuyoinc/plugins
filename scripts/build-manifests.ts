@@ -106,14 +106,24 @@ export const compileManifests = async (): Promise<
 
     files.set(`${pluginRoot}/plugin.json`, json(portableManifest(plugin)));
 
+    const server = { type: 'streamable-http', url: plugin.mcp.url };
+    const mcpSchema = 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json';
     files.set(
       `${pluginRoot}/mcp.json`,
       json({
-        $schema: 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json',
+        $schema: mcpSchema,
+        mcpServers: { [plugin.mcp.serverName]: server },
+      })
+    );
+    // The submission portal accepts per-server OAuth metadata. Repository
+    // clients validate the portable schema and skip servers with that field.
+    files.set(
+      `listings/openai/${plugin.name}/mcp.json`,
+      json({
+        $schema: mcpSchema,
         mcpServers: {
           [plugin.mcp.serverName]: {
-            type: 'streamable-http',
-            url: plugin.mcp.url,
+            ...server,
             extensions: { 'com.openai': { auth: plugin.mcp.openaiAuth } },
           },
         },
@@ -212,6 +222,9 @@ const generatedManifestCandidates = (directory: string): string[] =>
     '.agents/plugins/marketplace.json',
     '.claude-plugin/marketplace.json',
     '.cursor-plugin/marketplace.json',
+    ...childDirectories(join(directory, 'listings/openai')).map(
+      (name) => `listings/openai/${name}/mcp.json`
+    ),
     ...childDirectories(join(directory, 'plugins')).flatMap((name) => [
       `plugins/${name}/plugin.json`,
       `plugins/${name}/mcp.json`,

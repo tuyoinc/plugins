@@ -1,6 +1,6 @@
 ---
 name: give-agent-pod-access
-description: Set up, check, renew or revoke an agent’s permission to manage a specific Tuyo pod.
+description: Set up, check, renew or revoke an agent’s permission to manage a specific Tuyo pod. Use whenever the user wants the agent to act on a pod on its own, asks what access it has, or wants access renewed or ended, but not for an ordinary one-off payment.
 ---
 
 # Give my agent access to a pod

@@ -1,22 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
-    "tuyo": {
-      "type": "streamable-http",
-      "url": "https://mcp.tuyo.com/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "client": {
-              "mode": "provided",
-              "clientId": "ba0372a4-ea08-4626-a9e1-278c3527c8c7",
-              "tokenEndpointAuthMethod": "client_secret_post"
-            },
-            "baseScopes": ["account:read"]
-          }
-        }
-      }
-    }
+    "tuyo": { "type": "streamable-http", "url": "https://mcp.tuyo.com/mcp" }
   }
 }

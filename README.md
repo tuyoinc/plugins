@@ -2,16 +2,24 @@
 
 Tuyo's plugins for AI assistants. Each plugin connects to Tuyo's hosted MCP
 server at `https://mcp.tuyo.com/mcp`. Connecting requires a Tuyo account and an
-OAuth sign-in. Assistants can read the account and create proposals for sends,
-conversions and purchases. They never initiate or execute a transfer or trade:
-nothing is sent, converted or charged until the user approves the proposal in
-the Tuyo app.
+OAuth sign-in. Users approve individual proposals in Tuyo. They can also give an
+agent management access to a specific pod. A capable agent with an active grant
+can carry out eligible actions from that pod within the user's mandate.
 
 ## Plugins
 
-| Plugin                   | Description                                                                          |
-| ------------------------ | ------------------------------------------------------------------------------------ |
-| [`tuyo`](./plugins/tuyo) | Check your cash, spending and investments, and prepare payments you approve in Tuyo. |
+| Plugin                   | Description                                                                                           |
+| ------------------------ | ----------------------------------------------------------------------------------------------------- |
+| [`tuyo`](./plugins/tuyo) | Understand your accounts, pay and get paid, move money, shop online and manage agent access to a pod. |
+
+## Included skills
+
+- [Know where I stand](./plugins/tuyo/skills/check-my-money/SKILL.md)
+- [Pay someone](./plugins/tuyo/skills/pay-someone/SKILL.md)
+- [Move my money where I need it](./plugins/tuyo/skills/move-my-money/SKILL.md)
+- [Buy something for me](./plugins/tuyo/skills/buy-something/SKILL.md)
+- [Give my agent access to a pod](./plugins/tuyo/skills/give-agent-pod-access/SKILL.md)
+- [Help me get paid](./plugins/tuyo/skills/get-paid/SKILL.md)
 
 ## Usage
 
@@ -48,8 +56,10 @@ pnpm test:mcp         # Smoke-test the production MCP endpoint's sign-in discove
 
 Edit [`manifest.config.ts`](./manifest.config.ts), not the generated JSON
 manifests. The OpenAI directory package (`build/openai/tuyo-<version>.zip`)
-contains only `plugin.json`, `mcp.json` and the icon; the other hosts' manifests
-are left out.
+contains `plugin.json`, `mcp.json`, the icon and the six portable `SKILL.md` files.
+The ZIP uses the generated [OpenAI connection manifest](./listings/openai/tuyo/mcp.json)
+with the directory's OAuth client settings. Repository installs use the portable
+connection manifest in the plugin folder.
 
 ## Security
 

@@ -6,9 +6,23 @@ import { fileURLToPath, URL } from 'node:url';
 import process from 'node:process';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
+const openAIListings = join(root, 'listings/openai');
 // The OpenAI package contains exactly these files. The plugin directory also
 // holds the other hosts' manifests, which must not reach the OpenAI upload.
-export const packageFiles = ['assets/icon.png', 'mcp.json', 'plugin.json'];
+export const packageFiles = [
+  'assets/icon.png',
+  'mcp.json',
+  'plugin.json',
+  'skills/check-my-money/SKILL.md',
+  'skills/pay-someone/SKILL.md',
+  'skills/move-my-money/SKILL.md',
+  'skills/buy-something/SKILL.md',
+  'skills/give-agent-pod-access/SKILL.md',
+  'skills/get-paid/SKILL.md',
+];
+
+const packageSource = (source: string, file: string) =>
+  file === 'mcp.json' ? join(openAIListings, 'tuyo', file) : join(source, file);
 
 const boundedText = (value: unknown, max: number, label: string) => {
   assert(typeof value === 'string' && value.trim(), `${label} is required`);
@@ -27,7 +41,7 @@ const httpsUrl = (value: unknown, label: string) => {
 // They do not verify remote links, live behavior or OpenAI approval.
 export const checkOpenAIPackage = (source: string) => {
   const readJson = (name: string) =>
-    JSON.parse(readFileSync(join(source, name), 'utf8'));
+    JSON.parse(readFileSync(packageSource(source, name), 'utf8'));
   const manifest = readJson('plugin.json');
   const mcp = readJson('mcp.json');
   const openai = manifest.extensions?.['com.openai'];
@@ -120,7 +134,7 @@ export const checkOpenAIPackage = (source: string) => {
   assert(!('apps' in openai) && !('hooks' in openai));
   for (const file of packageFiles)
     assert(
-      lstatSync(join(source, file)).isFile(),
+      lstatSync(packageSource(source, file)).isFile(),
       `Package file must be a regular file: ${file}`
     );
 
@@ -173,8 +187,12 @@ if (isMain) {
     const archive = join(output, `tuyo-${manifest.version}.zip`);
     rmSync(archive, { force: true });
     const entries = packageFiles.map((file) => `tuyo/${file}`);
-    execFileSync('zip', ['-X', '-q', archive, ...entries], {
+    const sharedEntries = entries.filter((entry) => entry !== 'tuyo/mcp.json');
+    execFileSync('zip', ['-X', '-q', archive, ...sharedEntries], {
       cwd: dirname(source),
+    });
+    execFileSync('zip', ['-X', '-q', archive, 'tuyo/mcp.json'], {
+      cwd: openAIListings,
     });
     const archived = execFileSync('unzip', ['-Z1', archive], {
       encoding: 'utf8',
@@ -185,7 +203,7 @@ if (isMain) {
     for (const file of packageFiles)
       assert.deepEqual(
         execFileSync('unzip', ['-p', archive, `tuyo/${file}`]),
-        readFileSync(join(source, file)),
+        readFileSync(packageSource(source, file)),
         `Archive differs from source: ${file}`
       );
     process.stdout.write(`Built and inspected ${archive}\n`);

@@ -7,7 +7,7 @@ import {
   compileManifests,
   findManifestDrift,
 } from '../scripts/build-manifests.ts';
-import { checkOpenAIPackage } from '../scripts/package-openai.ts';
+import { checkOpenAIPackage, packageFiles } from '../scripts/package-openai.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 
@@ -24,19 +24,15 @@ describe('repository', () => {
   });
 
   test.each(plugins.map((plugin) => plugin.name))(
-    '%s contains only its manifests and icon',
+    '%s contains its packaged files and host manifests',
     (name) => {
-      // An exact inventory keeps credentials, skills, hooks and unrelated files
-      // out of what every host installs.
       expect(listFiles(join(root, 'plugins', name)).sort()).toEqual(
         [
           '.claude-plugin/plugin.json',
           '.codex-plugin/plugin.json',
           '.cursor-plugin/plugin.json',
           '.mcp.json',
-          'assets/icon.png',
-          'mcp.json',
-          'plugin.json',
+          ...packageFiles,
         ].sort()
       );
     }
@@ -56,9 +52,10 @@ describe('repository', () => {
         files.get(`plugins/${plugin.name}/mcp.json`)!
       );
       expect(hosted.mcpServers[plugin.mcp.serverName].url).toBe(plugin.mcp.url);
-      expect(portable.mcpServers[plugin.mcp.serverName].url).toBe(
-        plugin.mcp.url
-      );
+      expect(portable.mcpServers[plugin.mcp.serverName]).toEqual({
+        type: 'streamable-http',
+        url: plugin.mcp.url,
+      });
     }
   });
 });

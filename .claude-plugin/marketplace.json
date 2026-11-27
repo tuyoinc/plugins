@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "tuyo",
-      "description": "Your money companion. Check your cash and earned interest, understand your card spending, follow payments, and explore your investments in Tuyo. Create proposals for sends, conversions and purchases that only you can approve in the Tuyo app.",
+      "description": "Understand your Tuyo accounts, send and receive money, move funds and pay online. Approve each proposal in Tuyo or give an agent access to a specific pod for eligible actions.",
       "source": "./plugins/tuyo",
       "category": "finance",
       "homepage": "https://tuyo.com"

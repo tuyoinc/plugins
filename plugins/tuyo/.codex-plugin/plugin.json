@@ -1,7 +1,7 @@
 {
   "name": "tuyo",
-  "version": "1.0.1",
-  "description": "Your money companion. Check your cash and earned interest, understand your card spending, follow payments, and explore your investments in Tuyo. Create proposals for sends, conversions and purchases that only you can approve in the Tuyo app.",
+  "version": "1.1.0",
+  "description": "Understand your Tuyo accounts, send and receive money, move funds and pay online. Approve each proposal in Tuyo or give an agent access to a specific pod for eligible actions.",
   "homepage": "https://tuyo.com",
   "repository": "https://github.com/tuyoinc/plugins",
   "license": "MIT",
@@ -23,7 +23,7 @@
   "interface": {
     "displayName": "Tuyo",
     "shortDescription": "Track money, approve payments",
-    "longDescription": "Meet Tuyo, your money companion.\n\nBring your cash, card spending, payments and investments into the conversation. Connect your Tuyo account and ask about your money, or ask for help moving it.\n\nSee how your cash is growing. Check your balance and the interest you've earned.\n\nUnderstand your card spending. Find out where your money went, look back at purchases and get a summary of the month.\n\nKeep up with your payments. Check a transfer's status, find your bank deposit details or look up the supported crypto networks for receiving money.\n\nExplore your investments. See what you own and learn about the crypto assets and investment strategies available through Tuyo. Pull up an account statement when you want the full picture.\n\nGet help acting on it. Ask to send money to a Tuyo user, a wallet, or a bank account in the US, Europe or Mexico, whether it's yours or belongs to someone you pay. You can also buy, sell or swap crypto, or pay for something you're buying online. If a bank account isn't saved yet, your assistant can save it from the details you give; saving an account moves no money. Your assistant never initiates or executes a transfer or trade: it only creates a proposal for you to review. Nothing is sent, converted or charged until you explicitly approve it yourself in the Tuyo app. Proposals you don't approve expire, and your assistant can't approve anything for you.\n\nRequires a Tuyo account, and the Tuyo app to approve proposals.",
+    "longDescription": "Connect your Tuyo account to see your balances, earned interest, spending and investments. Ask for a statement or trace a particular transaction.\n\nPay someone, move money between your accounts, convert assets, or get the bank or crypto details you need to receive a payment. For online purchases, an assistant with secure checkout access can use Tuyo to pay the merchant.\n\nYou review proposals in the Tuyo app. You can also authorize an agent to manage a specific pod for a purpose and duration you choose. An agent with an active grant can make eligible payments, purchases and other moves from that pod without asking you to approve each one. You can check or revoke its access.",
     "developerName": "Tuyo Inc.",
     "category": "Finance",
     "capabilities": ["Read", "Write"],

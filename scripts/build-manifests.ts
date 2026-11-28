@@ -199,7 +199,9 @@ export const compileManifests = async (): Promise<
         license: catalog.license,
         logo: `./assets/${plugin.icon}`,
         keywords: plugin.keywords,
-        mcpServers: './.mcp.json',
+        // Grok Bot installs Cursor plugins and fails to sign in unless the
+        // server file is named mcp.json. Cursor reads the portable file as is.
+        mcpServers: './mcp.json',
       })
     );
   }

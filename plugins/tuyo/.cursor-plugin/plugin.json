@@ -17,5 +17,5 @@
     "investments",
     "payments"
   ],
-  "mcpServers": "./.mcp.json"
+  "mcpServers": "./mcp.json"
 }

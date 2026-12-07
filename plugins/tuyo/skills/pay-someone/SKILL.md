@@ -5,13 +5,14 @@ description: Pay a person or business from Tuyo by username, wallet or bank tran
 
 # Pay someone
 
-Choose the authority path before creating anything. On a proposal, the user approves in the Tuyo app and nothing moves until then. Use it when they want to approve each payment, when main pays, or when no active grant covers the paying pod. If one does, an agent can prepare and submit from that pod. Check `list_managed_pods`. Preparing to find out would start a real payment. This holds for one-off payments, and don't suggest a grant for one.
+Use a proposal when the user asks to review the payment, when Main pays, or when the agent lacks its original signer or an active grant for the paying pod. The owner approves the payment in Tuyo. For a managed send, verify the paying pod appears in `list_managed_pods` with that signer and connection. Use proposals for one-off payments that need approval without suggesting management setup.
 
 1. Pin down who, how much and which account pays. Ask for what's missing.
 2. Resolve the destination. Use the recipient’s Tuyo username, the wallet address and its network, or a matching saved bank recipient from `list_external_bank_accounts`. Ask when the recipient is ambiguous.
-3. If the bank recipient isn't saved, ask for that recipient's own details and never invent a number. `add_external_bank_account` saves at once and moves no money.
+3. If the bank recipient is missing, ask for their bank details. Save only details supplied by the user with `add_external_bank_account`, then use the returned ID in `propose_send`. Saving the recipient moves no money.
 4. Confirm with `get_holdings` that the paying account covers it.
-5. Use `propose_send` for owner approval and tell the user where to review it. Under an active grant covering this payment, and within its mandate if it has one, use `prepare_send`. A saved bank recipient must have `managerExecutionEligibility.eligible` set to true for this path. Otherwise use the proposal. Sign the unchanged prepared payload and call `submit_execution` with its execution ID.
+5. For a bank payment from a pod you manage, check the saved recipient’s eligibility in `list_external_bank_accounts`. If it’s false or unknown, use `propose_send` with the saved ID. Once the user approves a payment in Tuyo, you can pay that recipient again from a pod you manage.
+6. For a direct payment covered by the active grant and its mandate, use `prepare_send`. Sign the unchanged prepared payload and call `submit_execution` with its execution ID.
 
 ## Evidence
 

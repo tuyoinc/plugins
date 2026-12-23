@@ -28,8 +28,8 @@
     "category": "Finance",
     "capabilities": ["Read", "Write"],
     "websiteURL": "https://tuyo.com",
-    "privacyPolicyURL": "https://about.tuyo.com/Privacy-Policy-ab80528d2dfa4860854dee593fbad459",
-    "termsOfServiceURL": "https://about.tuyo.com/Terms-of-Service-1f5bde14709281b2a8fff4a20910b4ed",
+    "privacyPolicyURL": "https://tuyo.com/privacy",
+    "termsOfServiceURL": "https://tuyo.com/terms",
     "defaultPrompt": [
       "How much interest has my cash earned?",
       "Where did I spend the most last month?",

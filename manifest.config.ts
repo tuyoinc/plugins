@@ -55,10 +55,8 @@ export const plugins = [
         longDescription:
           'Meet Tuyo, your money companion.\n\nSee where you stand. Check your cash and the interest it has earned, your stocks, crypto and other investments, and where your money went. Pull up a statement or trace a single transaction, and follow a payment as it is processed.\n\nGet things done. Pay a person or business by username, wallet or bank account in the US, Europe or Mexico. Move money between your main account and your pods, convert or swap assets, buy tokenized stocks, or put money into an investment vault. Get the bank or crypto details a payer needs and check that their payment arrived. For online purchases, an assistant with secure checkout access can pay the merchant with your Tuyo cash.\n\nStay in control. You approve each proposal in the Tuyo app. If you want, you can also give an agent access to one of your pods for a purpose and a length of time you choose. It can then make eligible payments, purchases and moves from that pod without asking each time, and you can check or revoke its access whenever you like.\n\nRequires a Tuyo account and the Tuyo app.',
         supportURL: 'https://help.tuyo.com/',
-        privacyPolicyURL:
-          'https://about.tuyo.com/Privacy-Policy-ab80528d2dfa4860854dee593fbad459',
-        termsOfServiceURL:
-          'https://about.tuyo.com/Terms-of-Service-1f5bde14709281b2a8fff4a20910b4ed',
+        privacyPolicyURL: 'https://tuyo.com/privacy',
+        termsOfServiceURL: 'https://tuyo.com/terms',
         defaultPrompt: [
           'How much interest has my cash earned?',
           'Where did I spend the most last month?',

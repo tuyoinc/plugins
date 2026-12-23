@@ -22,8 +22,8 @@ record of approval status.
 | Website                 | https://tuyo.com                                                                         |
 | Documentation / support | https://help.tuyo.com/                                                                   |
 | Support email           | support@tuyo.com                                                                         |
-| Privacy policy          | https://about.tuyo.com/Privacy-Policy-ab80528d2dfa4860854dee593fbad459                   |
-| Terms of service        | https://about.tuyo.com/Terms-of-Service-1f5bde14709281b2a8fff4a20910b4ed                 |
+| Privacy policy          | https://tuyo.com/privacy                                                                 |
+| Terms of service        | https://tuyo.com/terms                                                                   |
 
 Keep the existing Tuyo branding. The portal's server-favicon option uses the
 existing server assets; if a replacement upload is needed, use the production
